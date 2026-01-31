@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: rgb(57, 56, 56);
+        }
+        h1 {
+            text-align: center;
+            font-size: 50px;
+            color: white;
+        }
+
+        /* .data{
+            margin: 20px auto;
+            width: 42%;
+            text-align: center;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        } */
+        .input-field {
+            width: 70%;
+            font-size: 20px;
+            padding: 15px 25px;
+        }
+
+        #insert-todo {
+            width: 19%;
+        }
+
+        .both-btns {
+            /* display: flex;
+            justify-content: space-around; */
+            text-align: right;
+            margin-right: 8px;
+            margin-top: 20px;
+        }
+
+        .add-dlt-btn,
+        #insert-todo {
+            font-size: 20px;
+            padding: 15px 25px;
+            /* margin-top: 20px; */
+        }
+
+        .all-data {
+            background-color: rgba(255, 255, 255, 0.748);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.629);
+            border-radius: 20px;
+            /* border: 1px solid red; */
+            width: 45vw;
+            margin: auto;
+            text-align: center;
+            padding: 30px;
+        }
+
+        /* .text-area{
+            width:88%;
+            margin-top: 20px;
+            height: 100px;
+        } */
+        ol {
+            /* border: 1px solid black; */
+            width: 88%;
+            text-align: left;
+            font-size: 23px;
+            list-style: none;
+        }
+
+        .list {
+            /* border: 2px solid red;  */
+            /* box-shadow: 0 0 20px rgb(82, 183, 231); */
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            list-style-position: inside;
+            padding: 10px;
+            margin-top: 8px;
+            border-radius: 10px;
+            position: relative;
+            /* border: 1px solid   ; */
+            border-bottom: 2px solid rgba(255, 255, 255, 0.748);
+        }
+
+        #span {
+            position: absolute;
+            right: 25px;
+            cursor: pointer;
+        }
+
+        .remove-btn {
+            position: absolute;
+            right: 20px;
+            top: 9px;
+            cursor: pointer;
+            /* padding: 7p; */
+            font-size: 20px;
+            border-radius: 50%;
+            border: none;
+            background-color: transparent;
+            color: red; 
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Todo-List</h1>
+    <div class="all-data">
+        <input type="text" placeholder="Enter New Todo..." class="input-field" id="input-field">
+        <button id="insert-todo" onclick="add_dlt()">Add</button>
+        <br>
+        <ol id="o-list">
+            <!-- <li class="list">Hello <button class="remove-btn">X</button></li>
+            <li class="list">Vijay</li>
+            <li class="list">Sharma</li> -->
+        </ol>
+    </div>
+
+    <script>
+        
+        let input = document.getElementById("input-field")
+        let oList = document.getElementById("o-list")
+
+        function add_dlt() {
+            if (input.value.trim() !== "") {
+                let newList = document.createElement("li")
+                let span = document.createElement("span")
+                span.innerText = input.value
+                newList.append(span)
+                newList.classList.add("list")
+                oList.appendChild(newList)
+                let dltBtn = document.createElement("button")
+                dltBtn.innerHTML = "&#10060;"
+                dltBtn.classList.add("remove-btn")
+                newList.append(dltBtn)
+
+                dltBtn.onclick = function dlt() {
+                    oList.removeChild(newList)
+                }
+
+                newList.onclick = function checked() {
+                    span.style.opacity = "0.5"
+                    span.style.textDecoration = "line-through"
+                }
+                input.value = ""
+            }
+            else{
+                alert("Please Enter Your Task")
+            }
+        }
+
+
+    </script>
+</body>
+
+</html>
